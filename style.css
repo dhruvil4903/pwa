@@ -1,0 +1,277 @@
+/* Modern CSS Reset & Setup */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    /* Color Palette - Premium Slate & Violet/Blue Accent */
+    --bg-dark: hsl(222, 47%, 11%);
+    --card-bg: hsla(223, 47%, 16%, 0.6);
+    --card-border: hsla(223, 47%, 30%, 0.35);
+    
+    --text-primary: hsl(210, 40%, 98%);
+    --text-secondary: hsl(215, 20%, 65%);
+    --text-muted: hsl(215, 16%, 47%);
+    
+    --accent-start: hsl(263, 90%, 51%);
+    --accent-end: hsl(217, 91%, 60%);
+    --accent-glow: hsla(240, 90%, 55%, 0.4);
+    
+    --input-bg: hsla(223, 47%, 10%, 0.5);
+    --input-border: hsla(223, 30%, 30%, 0.5);
+    --input-focus: hsl(217, 91%, 60%);
+    --input-focus-glow: hsla(217, 91%, 60%, 0.15);
+    
+    --font-sans: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body {
+    font-family: var(--font-sans);
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Background decorative glow */
+.bg-gradient-glow {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+    top: -10%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 0;
+    pointer-events: none;
+    filter: blur(80px);
+    opacity: 0.6;
+}
+
+/* Container & Grid Setup */
+.container {
+    width: 100%;
+    max-width: 460px;
+    padding: 24px;
+    z-index: 1;
+}
+
+/* Glassmorphic Calculator Card */
+.calculator-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 24px;
+    padding: 36px;
+    box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.5),
+                0 0 50px 0px rgba(99, 102, 241, 0.05);
+    transition: var(--transition-smooth);
+}
+
+.calculator-card:hover {
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6),
+                0 0 60px 0px rgba(99, 102, 241, 0.08);
+    transform: translateY(-2px);
+}
+
+/* Header Styles */
+.calculator-header {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.logo-icon {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, var(--accent-start), var(--accent-end));
+    color: var(--text-primary);
+    margin-bottom: 16px;
+    box-shadow: 0 8px 24px -6px var(--accent-glow);
+}
+
+.calculator-header h1 {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    background: linear-gradient(to right, var(--text-primary), hsl(215, 20%, 85%));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+/* Form Styles */
+.calculator-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.input-group label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+/* Input Fields */
+input[type="number"] {
+    width: 100%;
+    padding: 14px 18px;
+    background: var(--input-bg);
+    border: 1px solid var(--input-border);
+    border-radius: 12px;
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    font-weight: 500;
+    transition: var(--transition-smooth);
+    outline: none;
+    -webkit-appearance: textfield;
+    -moz-appearance: textfield;
+    appearance: textfield;
+}
+
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+input[type="number"]:hover {
+    border-color: hsla(223, 30%, 40%, 0.8);
+}
+
+input[type="number"]:focus {
+    border-color: var(--input-focus);
+    box-shadow: 0 0 0 4px var(--input-focus-glow);
+    background: hsla(223, 47%, 8%, 0.8);
+}
+
+/* Button Component */
+.btn-primary {
+    cursor: pointer;
+    background: linear-gradient(135deg, var(--accent-start) 0%, var(--accent-end) 100%);
+    border: none;
+    border-radius: 12px;
+    padding: 16px 24px;
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 8px 20px -4px var(--accent-glow);
+    transition: var(--transition-smooth);
+    margin-top: 8px;
+}
+
+.btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 12px 28px -4px var(--accent-glow);
+    filter: brightness(1.1);
+}
+
+.btn-primary:active {
+    transform: translateY(1px);
+    box-shadow: 0 4px 12px -2px var(--accent-glow);
+}
+
+.btn-icon {
+    transition: transform 0.3s ease;
+}
+
+.btn-primary:hover .btn-icon {
+    transform: translateX(4px);
+}
+
+/* Result Section Styles */
+.result-section {
+    opacity: 1;
+    max-height: 250px;
+    overflow: hidden;
+    transition: max-height 0.4s ease, opacity 0.4s ease;
+}
+
+.result-section.hidden {
+    max-height: 0;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.result-divider {
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--card-border), transparent);
+    margin: 28px 0;
+}
+
+.result-content {
+    text-align: center;
+    animation: slideUpFade 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.result-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.result-value {
+    font-size: 40px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    background: linear-gradient(to right, #ffffff, #a5b4fc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 4px;
+}
+
+.result-formula {
+    font-size: 13px;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+/* Keyframe Animations */
+@keyframes slideUpFade {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
