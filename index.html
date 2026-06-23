@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- SEO & Social Meta Tags -->
+  <title>Zen Dashboard — Offline PWA</title>
+  <meta name="description"
+    content="A beautiful mindfulness space with tasks, focus timers, and gratitude journals. Works 100% offline.">
+  <meta name="theme-color" content="#6366f1">
+  <link rel="manifest" href="manifest.json">
+
+  <!-- Apple Touch Icon for iOS -->
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+  <!-- Google Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;1,400&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+  <!-- Animated Background Elements -->
+  <div class="bg-blur blur-1"></div>
+  <div class="bg-blur blur-2"></div>
+  <div class="bg-blur blur-3"></div>
+
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-icon">
+          <svg viewBox="0 0 512 512" width="32" height="32">
+            <!-- Simplified inline version of our SVG icon -->
+            <circle cx="256" cy="256" r="80" fill="none" stroke="currentColor" stroke-width="24" />
+            <circle cx="256" cy="160" r="60" fill="none" stroke="currentColor" stroke-width="12" opacity="0.6" />
+            <circle cx="256" cy="352" r="60" fill="none" stroke="currentColor" stroke-width="12" opacity="0.6" />
+            <circle cx="160" cy="256" r="60" fill="none" stroke="currentColor" stroke-width="12" opacity="0.6" />
+            <circle cx="352" cy="256" r="60" fill="none" stroke="currentColor" stroke-width="12" opacity="0.6" />
+          </svg>
+        </div>
+        <h1>Zen Dashboard</h1>
+      </div>
+
+      <!-- PWA Status Controls -->
+      <div class="pwa-status-card" id="pwaStatusCard">
+        <div class="status-indicator">
+          <span class="dot offline" id="swStatusDot"></span>
+          <span class="status-text" id="swStatusText">Offline Mode Available</span>
+        </div>
+        <button id="installBtn" class="btn-install hidden">
+          <span class="material-symbols-rounded">download_for_offline</span>
+          Install App
+        </button>
+      </div>
+    </header>
+
+    <main class="dashboard-grid">
+
+      <!-- Focus Timer Card -->
+      <section class="card timer-card" id="timerSection">
+        <div class="card-header">
+          <span class="material-symbols-rounded icon-purple">hourglass_empty</span>
+          <h2>Focus Space</h2>
+        </div>
+        <div class="timer-display-container">
+          <svg class="progress-ring" width="220" height="220">
+            <circle class="progress-ring__circle-bg" stroke="#1f1f2e" stroke-width="10" fill="transparent" r="90"
+              cx="110" cy="110" />
+            <circle class="progress-ring__circle" stroke="url(#timerGrad)" stroke-width="12" stroke-linecap="round"
+              fill="transparent" r="90" cx="110" cy="110" />
+            <defs>
+              <linearGradient id="timerGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#818cf8" />
+                <stop offset="100%" stop-color="#ec4899" />
+              </linearGradient>
+            </defs>
+          </svg>
+          <div class="timer-text">
+            <span class="time-left" id="timerTime">25:00</span>
+            <span class="timer-label" id="timerLabel">Time to Focus</span>
+          </div>
+        </div>
+
+        <div class="timer-controls">
+          <button class="btn btn-secondary" id="timerModeBtn" title="Toggle Short Break">
+            <span class="material-symbols-rounded">coffee</span>
+          </button>
+          <button class="btn btn-primary btn-play" id="timerPlayBtn" title="Start Timer">
+            <span class="material-symbols-rounded" id="playIcon">play_arrow</span>
+          </button>
+          <button class="btn btn-secondary" id="timerResetBtn" title="Reset Timer">
+            <span class="material-symbols-rounded">refresh</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Task/Mind List Card -->
+      <section class="card task-card" id="taskSection">
+        <div class="card-header">
+          <span class="material-symbols-rounded icon-indigo">checklist</span>
+          <h2>Intentions</h2>
+        </div>
+
+        <form class="task-form" id="taskForm">
+          <input type="text" id="taskInput" placeholder="What is your focus today?" autocomplete="off" required>
+          <button type="submit" class="btn btn-icon" title="Add Intention">
+            <span class="material-symbols-rounded">add</span>
+          </button>
+        </form>
+
+        <ul class="task-list" id="taskList">
+          <!-- Dynamically filled by app.js -->
+        </ul>
+      </section>
+
+      <!-- Gratitude/Journal Card -->
+      <section class="card journal-card" id="journalSection">
+        <div class="card-header">
+          <span class="material-symbols-rounded icon-pink">auto_awesome</span>
+          <h2>Gratitude Journal</h2>
+        </div>
+        <div class="journal-composer">
+          <textarea id="journalInput" placeholder="Write down something you're grateful for today..."
+            rows="3"></textarea>
+          <div class="composer-actions">
+            <span class="char-count" id="charCount">0 characters</span>
+            <button class="btn btn-primary btn-sm" id="saveJournalBtn">
+              <span class="material-symbols-rounded">save</span>
+              Save Entry
+            </button>
+          </div>
+        </div>
+        <div class="journal-history" id="journalHistory">
+          <!-- Dynamically filled by app.js -->
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer / Educational info -->
+    <footer class="app-footer">
+      <p>Building the Web of Tomorrow. Learn PWA features: Service Workers, LocalStorage, and Offline Capabilities.</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
